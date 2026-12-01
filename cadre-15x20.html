@@ -23,22 +23,30 @@
   .poster{
     width:150mm;height:200mm;background:#fff;position:relative;overflow:hidden;
     display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-    padding:18.2mm 14mm 14mm;box-shadow:0 20px 50px rgba(0,0,0,.25);
+    padding:15mm 14mm 14mm;box-shadow:0 20px 50px rgba(0,0,0,.25);
   }
   /* one thin black frame */
   .poster::before{content:"";position:absolute;inset:6.3mm;border:.35mm solid var(--ink);pointer-events:none}
 
   .top{text-align:center}
-  .top img{width:43.4mm;height:auto;display:block;margin:0 auto}
-  .welcome{font-family:'Cormorant Garamond',serif;font-size:9.8mm;font-weight:500;line-height:1;margin-top:6.3mm;letter-spacing:.01em}
+  .top img{width:36mm;height:auto;display:block;margin:0 auto}
+  .welcome{font-family:'Cormorant Garamond',serif;font-size:9.4mm;font-weight:500;line-height:1;margin-top:4.6mm;letter-spacing:.01em}
   .rule{width:12.6mm;height:.28mm;background:var(--ink);margin:3.5mm auto 0}
 
-  .qr-box{text-align:center}
+  /* QR centred on the page: its centre sits at 50% of the height */
+  .qr-box{position:absolute;left:50%;top:calc(50% - 35mm);transform:translateX(-50%);text-align:center;width:70mm}
+  /* NFC badge */
+  .nfc-badge{position:absolute;right:13mm;top:13mm;width:13mm;height:13mm;border-radius:50%;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3mm}
+  .nfc-badge svg{width:6mm;height:6mm}
+  .nfc-badge path{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+  .nfc-badge b{font-size:2mm;letter-spacing:.18em;padding-left:.18em;font-weight:700}
+  .cta .nfc-i{display:inline-block;width:4mm;height:4mm;vertical-align:-.6mm;margin-right:1.6mm}
+  .cta .nfc-i path{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
   .qr{width:70mm;height:70mm;position:relative}
   .qr svg{width:100%;height:100%;display:block}
   .qr .center{position:absolute;left:50%;top:50%;width:15.4mm;height:15.4mm;transform:translate(-50%,-50%);background:#fff;display:grid;place-items:center}
   .qr .center img{width:12.6mm}
-  .cta{margin-top:5.6mm;font-size:3.92mm;font-weight:600;letter-spacing:.35em;padding-left:.35em}
+  .cta{margin-top:5mm;font-size:3.6mm;white-space:nowrap;font-weight:600;letter-spacing:.35em;padding-left:.35em}
   .cta span{display:block;font-weight:300;font-size:2.66mm;color:var(--muted);letter-spacing:.08em;margin-top:1.75mm;padding:0}
 
   .bottom{text-align:center}
@@ -67,6 +75,7 @@
 </div>
 
 <section class="poster" id="poster">
+  <div class="nfc-badge"><svg viewBox="0 0 24 24"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M10 5.5a9.5 9.5 0 0 1 0 13"/><path d="M14 2.5a14 14 0 0 1 0 19"/></svg><b>NFC</b></div>
   <div class="top">
     <img src="logo.png" alt="Maria Bag">
     <div class="welcome">Bienvenue</div>
@@ -75,7 +84,7 @@
 
   <div class="qr-box">
     <div class="qr" id="qr"></div>
-    <div class="cta">SCANNEZ-MOI<span>WhatsApp · Instagram · Facebook · TikTok · Boutique</span></div>
+    <div class="cta"><span class="nfc-i" style="display:inline-block;margin-top:0"><svg viewBox="0 0 24 24"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M10 5.5a9.5 9.5 0 0 1 0 13"/><path d="M14 2.5a14 14 0 0 1 0 19"/></svg></span>SCANNEZ OU APPROCHEZ<span>WhatsApp · Instagram · Facebook · TikTok · Boutique</span></div>
   </div>
 
   <div class="bottom">
