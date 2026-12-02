@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maria Bag — Cadre QR 20 × 15 cm paysage (impression Forex)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+  /* Format du cadre : 20 x 15 cm (paysage) */
+  @page{size:200mm 150mm;margin:0}
+  :root{--ink:#111;--cream:#ffffff;--gold:#111111;--muted:#555555}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Poppins',sans-serif;background:#d8d2ca;display:flex;flex-direction:column;align-items:center;gap:20px;padding:24px}
+
+  .tools{background:#fff;padding:14px 18px;border-radius:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;max-width:760px;width:100%;box-shadow:0 4px 14px rgba(0,0,0,.08);font-size:.85rem}
+  .tools input{flex:1;min-width:240px;padding:8px 10px;border:1px solid #ccc;border-radius:8px;font:inherit}
+  .tools button{padding:8px 14px;border-radius:8px;border:0;background:var(--ink);color:#fff;font:inherit;cursor:pointer}
+  .tools .dl{padding:8px 14px;border-radius:8px;background:#fff;color:#111;border:1.5px solid #111;font:inherit;font-weight:600;text-decoration:none}
+  .tools p{width:100%;color:#666;font-size:.78rem}
+
+  .poster{width:200mm;height:150mm;background:#fff;position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  /* one thin black frame */
+  .poster::before{content:"";position:absolute;inset:6.3mm;border:.35mm solid var(--ink);pointer-events:none}
+
+  /* Colonne gauche (centre x = 55 mm) */
+  .left{position:absolute;left:16mm;width:78mm;top:17mm;bottom:15mm;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+  .top img{width:40mm;height:auto;display:block;margin:0 auto}
+  .welcome{font-family:'Cormorant Garamond',serif;font-size:10.5mm;font-weight:500;line-height:1;margin-top:5mm;letter-spacing:.01em}
+  .rule{width:13mm;height:.28mm;background:var(--ink);margin:3.8mm auto 0}
+  .vline{position:absolute;left:103mm;top:24mm;bottom:24mm;width:.25mm;background:var(--ink);opacity:.25}
+
+  /* QR : 70 mm, centre x = 150 mm, y = 70 mm */
+  .qr-box{position:absolute;left:115mm;top:30mm;width:70mm;text-align:center}
+  .nfc-badge{position:absolute;right:12mm;top:12mm;width:13mm;height:13mm;border-radius:50%;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3mm}
+  .nfc-badge svg{width:6mm;height:6mm}
+  .nfc-badge path{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+  .nfc-badge b{font-size:2mm;letter-spacing:.18em;padding-left:.18em;font-weight:700}
+  .cta .nfc-i{display:inline-block;width:4mm;height:4mm;vertical-align:-.6mm;margin-right:1.6mm}
+  .cta .nfc-i path{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+  .qr{width:70mm;height:70mm;position:relative}
+  .qr svg{width:100%;height:100%;display:block}
+  .qr .center{position:absolute;left:50%;top:50%;width:15.4mm;height:15.4mm;transform:translate(-50%,-50%);background:#fff;display:grid;place-items:center}
+  .qr .center img{width:12.6mm}
+  .cta{margin:5mm -12mm 0;font-size:3.6mm;white-space:nowrap;font-weight:600;letter-spacing:.3em;padding-left:.3em}
+  .cta span{display:block;font-weight:300;font-size:2.66mm;color:var(--muted);letter-spacing:.08em;margin-top:1.75mm;padding:0}
+
+  .bottom{text-align:center}
+  .icons{display:flex;gap:4.2mm;justify-content:center}
+  .icons div{width:8.4mm;height:8.4mm;border-radius:50%;border:.28mm solid var(--ink);display:grid;place-items:center}
+  .icons .logo-ico img{width:6.6mm;height:auto}
+  .icons svg{width:4.1mm;height:4.1mm;fill:var(--ink)}
+  .site{font-size:2.6mm;letter-spacing:.2em;color:var(--ink);font-weight:500;margin-top:4.9mm;line-height:1.9}
+
+  @media print{
+    body{background:none;padding:0;display:block}
+    .tools{display:none}
+    .poster{box-shadow:none}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<div class="tools">
+  <input id="url" placeholder="Lien de la page (ex: https://maria-bag.onrender.com)">
+  <button id="apply">Mettre à jour le QR</button>
+  <a class="dl" href="pdf/maria-bag-cadre-qr-20x15.pdf" download>⬇ Télécharger le PDF</a>
+  <button id="print">Imprimer / PDF</button>
+  <button id="svg">Télécharger QR (SVG)</button>
+  <p>Format 20 × 15 cm paysage pour impression Forex. Autres versions : <a href="cadre-15x20.html">15 × 20 cm portrait</a> · <a href="cadre.html">20 × 30 cm</a>. Dans la fenêtre d'impression : « Enregistrer en PDF », marges « Aucune », échelle 100 %, cocher « Graphiques d'arrière-plan ».</p>
+</div>
+
+<section class="poster" id="poster">
+  <div class="nfc-badge"><svg viewBox="0 0 24 24"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M10 5.5a9.5 9.5 0 0 1 0 13"/><path d="M14 2.5a14 14 0 0 1 0 19"/></svg><b>NFC</b></div>
+  <div class="left">
+  <div class="top">
+    <img src="logo.png" alt="Maria Bag">
+    <div class="welcome">Bienvenue</div>
+    <div class="rule"></div>
+  </div>
+
+  <div class="bottom">
+  <div class="icons">
+    <div><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg></div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></div>
+    <div><svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></div>
+    <div><svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.4a2.9 2.9 0 0 1-5.2 1.7 2.9 2.9 0 0 1 3.2-4.5V9.2a6.3 6.3 0 0 0-5.4 10.7 6.3 6.3 0 0 0 10.8-4.4V8.7a8.2 8.2 0 0 0 4.8 1.5V6.8l-1-.1z"/></svg></div>
+    <div class="logo-ico"><img src="logo.png" alt="Maria Bag"></div>
+  </div>
+
+  <div class="site">MARIABAG.COM<br>WHATSAPP 0549 69 16 54</div>
+  </div>
+  </div>
+  <div class="vline"></div>
+
+  <div class="qr-box">
+    <div class="qr" id="qr"></div>
+    <div class="cta"><span class="nfc-i" style="display:inline-block;margin-top:0"><svg viewBox="0 0 24 24"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M10 5.5a9.5 9.5 0 0 1 0 13"/><path d="M14 2.5a14 14 0 0 1 0 19"/></svg></span>SCANNEZ OU APPROCHEZ<span>WhatsApp · Instagram · Facebook · TikTok · Boutique</span></div>
+  </div>
+</section>
+
+<script>
+  // URL encodée dans le QR : ?url=... sinon la page d'accueil du même site
+  const params = new URLSearchParams(location.search);
+  const sameSite = location.protocol.startsWith('http') ? location.origin + '/' : 'https://maria-bag.onrender.com/';
+  const input = document.getElementById('url');
+  input.value = params.get('url') || sameSite;
+
+  function draw(){
+    const qr = qrcode(0, 'H');           // correction H : supporte le logo au centre
+    qr.addData(input.value.trim());
+    qr.make();
+    const box = document.getElementById('qr');
+    box.innerHTML = qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true }) +
+      '<div class="center"><img src="logo.png" alt=""></div>';
+    box.querySelector('svg').querySelector('path').setAttribute('fill', '#111');
+  }
+  draw();
+  document.getElementById('apply').onclick = draw;
+  document.getElementById('print').onclick = () => window.print();
+  document.getElementById('svg').onclick = () => {
+    const svg = document.querySelector('#qr svg').outerHTML;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+    a.download = 'maria-bag-qr.svg'; a.click();
+  };
+</script>
+</body>
+</html>
